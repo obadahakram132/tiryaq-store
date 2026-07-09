@@ -50,21 +50,22 @@ img{max-width:100%;display:block}
 .menu-toggle span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
 
 /* Hero */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-content{padding-top:50px}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(26,122,107,.15),transparent 60%),radial-gradient(ellipse at 70% 20%,rgba(212,168,83,.05),transparent 50%),var(--bg)}
 .hero-bg::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0v60M0 30h60' stroke='%231a7a6b' stroke-width='.3' opacity='.15'/%3E%3C/svg%3E")}
 .hero-content{position:relative;z-index:1;text-align:center}
-.hero-badge{display:inline-block;background:rgba(212,168,83,.1);color:var(--gold);padding:6px 20px;border-radius:20px;font-size:13px;font-weight:600;letter-spacing:1px;border:1px solid rgba(212,168,83,.2);margin-bottom:20px}
+.hero-badge{display:inline-block;background:rgba(212,168,83,.1);color:var(--gold);padding:6px 20px;border-radius:20px;font-size:13px;font-weight:600;letter-spacing:1px;border:1px solid rgba(212,168,83,.2);margin-bottom:12px}
 .hero h1{font-size:72px;font-weight:900;background:linear-gradient(135deg,var(--text),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
-.hero p{font-size:17px;color:var(--text2);max-width:500px;margin:16px auto;line-height:1.7}
-.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero p{font-size:17px;color:var(--text2);max-width:500px;margin:10px auto;line-height:1.7}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);padding:14px 32px;border-radius:12px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:.3s;font-family:var(--font)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,168,83,.25)}
 .btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);padding:14px 32px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--card2);cursor:pointer;transition:.3s;font-family:var(--font)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
 .pulse{animation:pulseGlow 2s ease-in-out infinite}
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(212,168,83,.2)}50%{box-shadow:0 0 0 12px transparent}}
-.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:40px}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:20px}
 .hero-stats div{text-align:center}
 .hero-stats strong{display:block;font-size:20px;color:var(--gold);font-weight:800}
 .hero-stats span{font-size:12px;color:var(--text2)}
