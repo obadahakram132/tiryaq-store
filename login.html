@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول — ترياق</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-left">
+        <div class="auth-left-content">
+            <a href="index.html" class="auth-logo">
+                <img src="images/logo.jpg" alt="ترياق">
+                <span>ترياق</span>
+            </a>
+            <h1>أهلاً بك في <span class="gold">ترياق</span></h1>
+            <p>سجل دخولك لتتبع طلباتك وإدارة مشترياتك بسهولة</p>
+            <div class="auth-benefits">
+                <div><span class="ab-icon">✓</span><span>تتبع الطلبات</span></div>
+                <div><span class="ab-icon">✓</span><span>قائمة المفضلة</span></div>
+                <div><span class="ab-icon">✓</span><span>سجل المشتريات</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right">
+        <div class="auth-form-wrapper">
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin">تسجيل الدخول</button>
+                <button class="auth-tab" id="tabSignup">إنشاء حساب</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="social-btns">
+                    <button type="button" class="social-btn google" id="googleLogin">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn facebook" id="fbLogin">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                <div class="divider"><span>أو</span></div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+                    <button type="button" class="toggle-pass"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="form-links">
+                    <label><input type="checkbox"> تذكرني</label>
+                    <a href="#" id="forgotPass">نسيت كلمة المرور؟</a>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">تسجيل الدخول</button>
+                <p id="loginError" class="auth-error"></p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <div class="social-btns">
+                    <button type="button" class="social-btn google" id="googleSignup">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="social-btn facebook" id="fbSignup">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                <div class="divider"><span>أو</span></div>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="signupName" placeholder="الاسم الكامل" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="signupEmail" placeholder="البريد الإلكتروني" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="signupPhone" placeholder="رقم الهاتف">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="signupPassword" placeholder="كلمة المرور" required>
+                    <button type="button" class="toggle-pass"><i class="fas fa-eye"></i></button>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">إنشاء حساب</button>
+                <p id="signupError" class="auth-error"></p>
+            </form>
+
+            <div id="authLoader" class="auth-loader" style="display:none">
+                <div class="loader-ring"></div>
+                <p>جارٍ تسجيل الدخول...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyDkW6aeiuWvHnzEJXo6RBPhmBmUmgyK9qQ",
+    authDomain: "tiryaq-store.firebaseapp.com",
+    projectId: "tiryaq-store",
+    storageBucket: "tiryaq-store.firebasestorage.app",
+    messagingSenderId: "411083357725",
+    appId: "1:411083357725:web:53e1d6d440ca6a9278d0f4",
+    measurementId: "G-ZJF9KP4MXX"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+</script>
+<script src="js/auth.js"></script>
+</body>
+</html>

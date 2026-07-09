@@ -1,0 +1,24 @@
+.account-page{padding:100px 24px 60px;min-height:100vh}
+.account-header{text-align:center;margin-bottom:40px}
+.account-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));margin:auto;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:var(--bg);margin-bottom:12px}
+.account-header h2{font-size:24px;font-weight:800}
+.account-header p{color:var(--text2);font-size:14px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text2);padding:10px 24px;border-radius:10px;font-weight:600;font-size:13px;border:1px solid var(--card2);cursor:pointer;transition:.3s;font-family:var(--font)}
+.btn-ghost:hover{border-color:#ff5252;color:#ff5252}
+.account-tabs{display:flex;gap:0;margin-bottom:30px;background:var(--card);border-radius:12px;padding:4px;border:1px solid var(--card2);max-width:300px;margin-left:auto;margin-right:auto}
+.atab{flex:1;padding:10px;text-align:center;border:none;background:transparent;color:var(--text2);font-size:13px;font-weight:600;cursor:pointer;border-radius:10px;transition:.3s;font-family:var(--font);display:flex;align-items:center;justify-content:center;gap:6px}
+.atab.active{background:var(--gold);color:var(--bg)}
+.account-content{display:none}
+.account-content.active{display:block}
+.orders-empty{text-align:center;padding:60px 20px;color:var(--text2)}
+.orders-empty i{font-size:48px;color:var(--card2);margin-bottom:12px}
+.orders-empty h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.orders-empty p{font-size:14px;color:var(--text2)}
+.profile-form{max-width:400px;margin:auto}
+.input-group{position:relative;margin-bottom:12px}
+.input-group i{position:absolute;top:50%;right:14px;transform:translateY(-50%);color:var(--text2);font-size:14px}
+.input-group input{width:100%;padding:14px 42px 14px 14px;border:1px solid var(--card2);border-radius:10px;background:var(--bg2);color:var(--text);font-size:14px;transition:.2s;font-family:var(--font)}
+.input-group input:focus{outline:none;border-color:var(--gold)}
+@media(max-width:480px){
+.account-page{padding:80px 16px 40px}
+}

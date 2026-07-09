@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترياق للحجامة | Tiryaq</title>
+    <meta name="description" content="ترياق - متجر أدوات ومستلزمات الحجامة. كاسات، أجهزة إلكترونية، مشارط، مطهرات وأكثر.">
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-ring"></div>
+    <p>ترياق</p>
+</div>
+
+<nav id="navbar">
+    <div class="container nav-inner">
+        <div class="nav-start">
+            <a href="#" class="nav-logo">
+                <img src="images/logo.jpg" alt="ترياق">
+                <span>ترياق</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#products" class="nav-link">منتجاتنا</a></li>
+                <li><a href="#about" class="nav-link">نبذة</a></li>
+                <li><a href="#contact" class="nav-link">اتصال</a></li>
+            </ul>
+        </div>
+        <div class="nav-end">
+            <a href="login.html" class="cart-trigger" title="حسابي">
+                <i class="fas fa-user"></i>
+            </a>
+            <button class="cart-trigger" id="cartToggle">
+                <i class="fas fa-bag-shopping"></i>
+                <span id="cartCount">0</span>
+            </button>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+        <div class="hero-badge">مستلزمات الحجامة</div>
+        <h1>ترياق</h1>
+        <p>أدوات احترافية لجلسات الحجامة — كفالة ضد التنفيس، تغليف معقم، توصيل لكافة أنحاء الأردن</p>
+        <div class="hero-actions">
+            <a href="#products" class="btn-primary"><i class="fas fa-store"></i> تسوق الآن</a>
+            <a href="https://wa.me/962796920333" target="_blank" class="btn-ghost"><i class="fab fa-whatsapp"></i> واتساب</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong>٣٤+</strong><span>منتج</span></div>
+            <div><strong>كفالة</strong><span>ضد التنفيس</span></div>
+            <div><strong>توصيل</strong><span>لكل الأردن</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="products">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-tag">تسوق</span>
+            <h2>المنتجات</h2>
+        </div>
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-cat="all">الكل</button>
+            <button class="filter-btn" data-cat="كاسات">كاسات</button>
+            <button class="filter-btn" data-cat="اجهزة">أجهزة</button>
+            <button class="filter-btn" data-cat="وخز">وخز</button>
+            <button class="filter-btn" data-cat="مستهلكات">مستهلكات</button>
+            <button class="filter-btn" data-cat="مطهرات">مطهرات</button>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-tag">عن</span>
+            <h2>ترياق</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>ترياق متخصصة في توفير أدوات ومستلزمات الحجامة بأعلى معايير الجودة. نضمن كفالة ضد التنفيس وتغليفًا معقمًا يحافظ على المنتج حتى وصوله إليك.</p>
+            </div>
+            <div class="about-cards">
+                <div class="about-card"><i class="fas fa-shield-halved"></i><h4>كفالة ١٠٠٪</h4><p>ضمان كامل ضد عيوب التصنيع</p></div>
+                <div class="about-card"><i class="fas fa-truck-fast"></i><h4>توصيل سريع</h4><p>لجميع محافظات الأردن</p></div>
+                <div class="about-card"><i class="fas fa-box"></i><h4>تغليف معقم</h4><p>معايير صحية في كل منتج</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="container">
+        <div class="contact-inner">
+            <div class="contact-info">
+                <div class="contact-item"><i class="fas fa-phone"></i><a href="tel:0796920333">٠٧٩٦٩٢٠٣٣٣</a></div>
+                <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:tiryaq26@gmail.com">tiryaq26@gmail.com</a></div>
+                <div class="contact-item"><i class="fas fa-location-dot"></i><span>عمان، الأردن</span></div>
+            </div>
+            <a href="https://wa.me/962796920333" target="_blank" class="btn-primary pulse"><i class="fab fa-whatsapp"></i> راسلنا على واتساب</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-inner">
+        <p>© ٢٠٢٦ ترياق للحجامة</p>
+        <div class="footer-social">
+            <a href="https://wa.me/962796920333" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:tiryaq26@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Cart Overlay + Drawer (LEFT side) -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+        <h3><i class="fas fa-bag-shopping"></i> سلّة المشتريات</h3>
+        <button class="drawer-close" id="cartClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="cartBody">
+        <div class="cart-empty"><i class="fas fa-cart-plus"></i><p>السلة فارغة</p></div>
+    </div>
+    <div class="drawer-footer" id="cartFooter" style="display:none">
+        <div class="drawer-total">المجموع: <strong id="cartTotal">٠</strong></div>
+        <button class="btn-primary" id="checkoutBtn" style="width:100%;justify-content:center">إتمام الطلب</button>
+    </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkoutOverlay"></div>
+<div class="checkout-modal" id="checkoutModal">
+    <div class="modal-header">
+        <h3>معلومات التوصيل</h3>
+        <button class="modal-close" id="checkoutClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+        <input type="text" id="custName" placeholder="الاسم الكامل *" required>
+        <input type="tel" id="custPhone" placeholder="رقم الهاتف *" required>
+        <input type="text" id="custAddress" placeholder="العنوان (المدينة والمنطقة) *" required>
+        <textarea id="custNotes" placeholder="ملاحظات إضافية" rows="3"></textarea>
+        <div class="order-summary" id="orderSummary"></div>
+        <button class="btn-primary pulse" id="submitOrder" style="width:100%;justify-content:center;margin-top:10px"><i class="fab fa-whatsapp"></i> أرسل الطلب عبر واتساب</button>
+    </div>
+</div>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="productOverlay"></div>
+<div class="product-modal" id="productModal">
+    <button class="modal-close" id="productClose"><i class="fas fa-xmark"></i></button>
+    <div class="product-modal-inner" id="productModalInner"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
