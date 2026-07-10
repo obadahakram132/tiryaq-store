@@ -166,6 +166,12 @@ footer{border-top:1px solid var(--card2);padding:24px 0}
 .order-summary .si{font-size:13px;color:var(--text2);padding:3px 0}
 .order-summary .st{font-size:16px;font-weight:700;color:var(--gold);padding-top:8px;margin-top:8px;border-top:1px solid var(--card2)}
 
+/* Payment methods */
+.pmethods{background:var(--bg2);padding:12px;border-radius:var(--radius-sm);margin:10px 0}
+.pm-opt{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;color:var(--text2);transition:.2s}
+.pm-opt:hover{color:var(--text)}
+.pm-opt input{accent-color:var(--gold)}
+
 /* Product Modal */
 .product-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.95);width:700px;max-width:94%;max-height:90vh;background:var(--card);z-index:3001;border-radius:var(--radius);overflow-y:auto;display:none;border:1px solid var(--card2);transition:.3s}
 .product-modal.active{display:block;transform:translate(-50%,-50%) scale(1)}

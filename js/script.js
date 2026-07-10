@@ -92,6 +92,42 @@ document.addEventListener('DOMContentLoaded', () => {
         openProductModal(parseInt(card.dataset.id));
     });
 
+    // Firebase state
+    let currentUser = null;
+    let syncing = false;
+
+    auth.onAuthStateChanged(async user => {
+        currentUser = user;
+        const userBtn = document.querySelector('.cart-trigger[title="حسابي"]');
+        if (user) {
+            if (userBtn) userBtn.innerHTML = `<i class="fas fa-user-check"></i>`;
+            // Load cart from Firestore
+            try {
+                const doc = await db.collection('carts').doc(user.uid).get();
+                if (doc.exists) {
+                    const fbCart = doc.data().items || [];
+                    if (fbCart.length > 0) {
+                        // Merge: keep local items that aren't in FB, add FB items
+                        const merged = [...cart];
+                        fbCart.forEach(fi => {
+                            const ex = merged.find(i => i.id === fi.id);
+                            if (ex) ex.qty = Math.max(ex.qty, fi.qty);
+                            else merged.push(fi);
+                        });
+                        cart = merged;
+                        saveCart();
+                    }
+                }
+                // Save local cart to FB
+                syncing = true;
+                await db.collection('carts').doc(user.uid).set({ items: cart });
+                syncing = false;
+            } catch (e) { syncing = false; }
+        } else {
+            if (userBtn) userBtn.innerHTML = `<i class="fas fa-user"></i>`;
+        }
+    });
+
     // Cart
     let cart = JSON.parse(localStorage.getItem('tiryaq_cart')) || [];
     const cartToggle = document.getElementById('cartToggle');
@@ -110,6 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveCart() {
         localStorage.setItem('tiryaq_cart', JSON.stringify(cart));
         updateCartUI();
+        if (currentUser && !syncing) {
+            db.collection('carts').doc(currentUser.uid).set({ items: cart }).catch(() => {});
+        }
     }
 
     window.addToCart = (id) => {
@@ -209,6 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const phone = document.getElementById('custPhone').value.trim();
         const address = document.getElementById('custAddress').value.trim();
         const notes = document.getElementById('custNotes').value.trim();
+        const payment = document.querySelector('input[name="payment"]:checked')?.value || 'غير محدد';
 
         if (!name || !phone || !address) {
             alert('يرجى تعبئة جميع الحقول المطلوبة');
@@ -223,6 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         msg += `👤 *الاسم:* ${name}\n`;
         msg += `📞 *الهاتف:* ${phone}\n`;
         msg += `📍 *العنوان:* ${address}\n`;
+        msg += `💳 *الدفع:* ${payment}\n`;
         if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
         msg += '\n*المنتجات:*\n';
         let total = 0;
@@ -234,13 +275,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         msg += `\n💰 *المجموع:* ${formatPrice(total)}`;
 
+        // Save order to Firestore if logged in
+        if (currentUser) {
+            db.collection('orders').add({
+                userId: currentUser.uid,
+                name, phone, address, notes, payment,
+                items: cart,
+                total,
+                createdAt: new Date().toISOString()
+            }).catch(() => {});
+        }
+
         const encoded = encodeURIComponent(msg);
         window.open(`https://wa.me/962796920333?text=${encoded}`, '_blank');
 
         cart = [];
         saveCart();
+        resetForm();
         closeCheckout();
     });
+
+    function resetForm() {
+        document.getElementById('custName').value = '';
+        document.getElementById('custPhone').value = '';
+        document.getElementById('custAddress').value = '';
+        document.getElementById('custNotes').value = '';
+    }
 
     // Navbar scroll
     const navbar = document.getElementById('navbar');

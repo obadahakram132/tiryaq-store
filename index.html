@@ -154,7 +154,13 @@
         <input type="text" id="custName" placeholder="الاسم الكامل *" required>
         <input type="tel" id="custPhone" placeholder="رقم الهاتف *" required>
         <input type="text" id="custAddress" placeholder="العنوان (المدينة والمنطقة) *" required>
-        <textarea id="custNotes" placeholder="ملاحظات إضافية" rows="3"></textarea>
+        <textarea id="custNotes" placeholder="ملاحظات إضافية" rows="2"></textarea>
+        <div class="pmethods">
+            <p style="font-size:13px;color:var(--text2);margin-bottom:6px">طريقة الدفع:</p>
+            <label class="pm-opt"><input type="radio" name="payment" value="كاش" checked><span>🔵 كاش عند الاستلام</span></label>
+            <label class="pm-opt"><input type="radio" name="payment" value="تحويل"><span>🟢 تحويل بنكي</span></label>
+            <label class="pm-opt"><input type="radio" name="payment" value="Cliq"><span>🟣 Cliq</span></label>
+        </div>
         <div class="order-summary" id="orderSummary"></div>
         <button class="btn-primary pulse" id="submitOrder" style="width:100%;justify-content:center;margin-top:10px"><i class="fab fa-whatsapp"></i> أرسل الطلب عبر واتساب</button>
     </div>
@@ -167,6 +173,23 @@
     <div class="product-modal-inner" id="productModalInner"></div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyDkW6aeiuWvHnzEJXo6RBPhmBmUmgyK9qQ",
+    authDomain: "tiryaq-store.firebaseapp.com",
+    projectId: "tiryaq-store",
+    storageBucket: "tiryaq-store.firebasestorage.app",
+    messagingSenderId: "411083357725",
+    appId: "1:411083357725:web:53e1d6d440ca6a9278d0f4",
+    measurementId: "G-ZJF9KP4MXX"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+</script>
 <script src="js/data.js"></script>
 <script src="js/script.js"></script>
 </body>
