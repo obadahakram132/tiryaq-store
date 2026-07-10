@@ -260,18 +260,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let msg = 'طلب جديد من موقع ترياق:\n\n';
-        msg += `الاسم: ${name}\n`;
-        msg += `الهاتف: ${phone}\n`;
-        msg += `العنوان: ${address}\n`;
-        msg += `الدفع: ${payment}\n`;
-        if (notes) msg += `ملاحظات: ${notes}\n`;
+        msg += `الاسم: (${name})\n`;
+        msg += `الهاتف: (${phone})\n`;
+        msg += `العنوان: (${address})\n`;
+        msg += `الدفع: (${payment})\n`;
+        if (notes) msg += `ملاحظات: (${notes})\n`;
         msg += '\nالمنتجات:\n';
         let total = 0;
         cart.forEach(item => {
             const prod = products.find(p => p.id === item.id);
             if (!prod) return;
             total += prod.price * item.qty;
-            msg += `- ${prod.name} x ${item.qty} = ${formatPrice(prod.price * item.qty)}\n`;
+            msg += `• ${prod.name} × ${item.qty} = ${formatPrice(prod.price * item.qty)}\n`;
         });
         msg += `\nالمجموع: ${formatPrice(total)}`;
 
