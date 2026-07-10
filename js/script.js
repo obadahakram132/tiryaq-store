@@ -259,21 +259,21 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        let msg = '*طلب جديد من موقع ترياق:*\n\n';
-        msg += `*الاسم:* ${name}\n`;
-        msg += `*الهاتف:* ${phone}\n`;
-        msg += `*العنوان:* ${address}\n`;
-        msg += `*الدفع:* ${payment}\n`;
-        if (notes) msg += `*ملاحظات:* ${notes}\n`;
-        msg += '\n*المنتجات:*\n';
+        let msg = 'طلب جديد من موقع ترياق:\n\n';
+        msg += `الاسم: ${name}\n`;
+        msg += `الهاتف: ${phone}\n`;
+        msg += `العنوان: ${address}\n`;
+        msg += `الدفع: ${payment}\n`;
+        if (notes) msg += `ملاحظات: ${notes}\n`;
+        msg += '\nالمنتجات:\n';
         let total = 0;
         cart.forEach(item => {
             const prod = products.find(p => p.id === item.id);
             if (!prod) return;
             total += prod.price * item.qty;
-            msg += `• ${prod.name} × ${item.qty} = ${formatPrice(prod.price * item.qty)}\n`;
+            msg += `- ${prod.name} x ${item.qty} = ${formatPrice(prod.price * item.qty)}\n`;
         });
-        msg += `\n*المجموع:* ${formatPrice(total)}`;
+        msg += `\nالمجموع: ${formatPrice(total)}`;
 
         // Save order to Firestore if logged in
         if (currentUser) {
