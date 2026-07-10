@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const encoded = encodeURIComponent(msg);
-        window.open(`https://wa.me/962796920333?text=${encoded}`, '_blank');
+        window.open(`https://wa.me/962798601277?text=${encoded}`, '_blank');
 
         cart = [];
         saveCart();
