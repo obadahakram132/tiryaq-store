@@ -259,12 +259,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        let msg = '📋 *طلب جديد من موقع ترياق:*\n\n';
-        msg += `👤 *الاسم:* ${name}\n`;
-        msg += `📞 *الهاتف:* ${phone}\n`;
-        msg += `📍 *العنوان:* ${address}\n`;
-        msg += `💳 *الدفع:* ${payment}\n`;
-        if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
+        let msg = '*طلب جديد من موقع ترياق:*\n\n';
+        msg += `*الاسم:* ${name}\n`;
+        msg += `*الهاتف:* ${phone}\n`;
+        msg += `*العنوان:* ${address}\n`;
+        msg += `*الدفع:* ${payment}\n`;
+        if (notes) msg += `*ملاحظات:* ${notes}\n`;
         msg += '\n*المنتجات:*\n';
         let total = 0;
         cart.forEach(item => {
@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
             total += prod.price * item.qty;
             msg += `• ${prod.name} × ${item.qty} = ${formatPrice(prod.price * item.qty)}\n`;
         });
-        msg += `\n💰 *المجموع:* ${formatPrice(total)}`;
+        msg += `\n*المجموع:* ${formatPrice(total)}`;
 
         // Save order to Firestore if logged in
         if (currentUser) {
